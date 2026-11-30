@@ -1,21 +1,20 @@
 class Solution {
-    public void dfs(int r, int c, int [][]grid){
+    public void dfs(int r, int c,int [][]grid){
         int m = grid.length;
         int n = grid[0].length;
 
-        if(r < 0 || r >=m || c < 0 || c >= n || grid[r][c]!=1) return;
-
+        if(r < 0 || r >= m || c < 0 || c>=n || grid[r][c]!=1){
+            return;
+        }
         grid[r][c] = 0;
-
         dfs(r-1,c,grid);
         dfs(r+1,c,grid);
-        dfs(r,c-1,grid);
         dfs(r,c+1,grid);
+        dfs(r,c-1,grid);
     }
     public int numEnclaves(int[][] grid) {
         int m = grid.length;
         int n = grid[0].length;
-
         int count = 0;
         for(int i=0; i<m; i++){
             if(grid[i][0] == 1){
