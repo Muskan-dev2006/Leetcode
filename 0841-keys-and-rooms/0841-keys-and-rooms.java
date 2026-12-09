@@ -1,23 +1,20 @@
 class Solution {
-
-    public void dfs(int i, List<List<Integer>>rooms, boolean []vis){
-        vis[i] = true;
-
+    public void dfs(int i, List<List<Integer>>rooms, boolean []visited){
+        visited[i] = true;
         for(int num : rooms.get(i)){
-            if(!vis[num]){
-                dfs(num,rooms,vis);
+            if(!visited[num]){
+                dfs(num,rooms,visited);
             }
         }
     }
     public boolean canVisitAllRooms(List<List<Integer>> rooms) {
         int n = rooms.size();
+        boolean []visited = new boolean[n];
 
-        boolean []vis = new boolean[n];
-
-        dfs(0,rooms,vis);
+        dfs(0,rooms,visited);
 
         for(int i=0; i<n; i++){
-            if(vis[i] == false){
+            if(!visited[i]){
                 return false;
             }
         }
