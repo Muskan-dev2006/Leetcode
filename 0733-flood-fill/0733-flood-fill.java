@@ -4,39 +4,37 @@ class Solution {
         int n = image[0].length;
 
         int orignalColor = image[sr][sc];
-
         if(orignalColor == color){
             return image;
         }
 
         Queue<int []>q = new LinkedList<>();
-
+        image[sr][sc] = color; 
         q.add(new int []{sr,sc});
 
-        image[sr][sc] = color;
-
-        int []dx = {0,0,-1,1};
-        int []dy = {1,-1,0,0};
-
+        int []dx = {-1,1,0,0};
+        int []dy = {0,0,-1,1};
         while(!q.isEmpty()){
-            int []pos = q.poll();
-            int x = pos[0];
-            int y = pos[1];
+            
+            int []ans = q.poll();
+            int x = ans[0];
+            int y = ans[1];
 
             for(int i=0; i<4; i++){
                 int nx = x + dx[i];
                 int ny = y + dy[i];
 
-                if(nx < 0 || ny < 0 || nx >= m || ny>= n){
+                if(nx < 0 || nx >= m || ny < 0 || ny >=n){
+                    continue;
+                }
+                 if(image[nx][ny]!= orignalColor){
                     continue;
                 }
 
-                if(image[nx][ny]!= orignalColor){
-                    continue;
-                }
 
                 image[nx][ny] = color;
-                q.add(new int []{nx,ny});
+
+                q.add(new int[]{nx,ny});
             }
         }
 
