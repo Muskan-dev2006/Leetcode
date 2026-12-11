@@ -1,37 +1,47 @@
 class Solution {
-    public boolean dfs(int node, int [][]graph, int []color){
-        for(int neighbour : graph[node]){
-            if(color[neighbour] == -1){
-                color[neighbour] = 1 - color[node];
+    public boolean isBipartite(int[][] graph) {
 
-                if(!dfs(neighbour, graph, color)){
+        int n = graph.length;
+
+        int[] color = new int[n];
+        Arrays.fill(color, -1);
+
+        for (int i = 0; i < n; i++) {
+            if (color[i] == -1) {
+                if (!bfs(i, graph, color)) {
                     return false;
                 }
-            }
-            else if(color[neighbour] == color[node]){
-                return false;
             }
         }
 
         return true;
-
     }
-    public boolean isBipartite(int[][] graph) {
-        int n = graph.length;
 
-        int []color = new int[n];
+    public boolean bfs(int src, int[][] graph, int[] color) {
 
-        Arrays.fill(color,-1);
+        Queue<Integer> q = new LinkedList<>();
 
-        for(int i=0; i<n; i++){
-            if(color[i] == -1){
-                color[i] = 0;
+        q.offer(src);
+        color[src] = 0;
 
-                if(!dfs(i,graph,color)){
+        while (!q.isEmpty()) {
+
+            int node = q.poll();
+
+            for (int neighbour : graph[node]) {
+
+                if (color[neighbour] == -1) {
+
+                    color[neighbour] = 1 - color[node];
+                    q.offer(neighbour);
+
+                } else if (color[neighbour] == color[node]) {
+
                     return false;
                 }
             }
         }
+
         return true;
     }
 }
