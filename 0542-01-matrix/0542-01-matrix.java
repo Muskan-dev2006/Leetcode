@@ -1,50 +1,49 @@
 class Solution {
-    public int[][] updateMatrix(int[][] grid) {
-        int n = grid.length;
-        int m = grid[0].length;
+    public int[][] updateMatrix(int[][] mat) {
+        int m = mat.length;
+        int n = mat[0].length;
 
-        int [][]vis = new int [n][m];
+        int [][]dis = new int[m][n];
 
-        int [][]dis = new int[n][m];
-
+        boolean [][]vis = new boolean[m][n];
         Queue<int []>q = new LinkedList<>();
-
-        for(int i=0; i<n; i++){
-            for(int j=0; j<m; j++){
-                if(grid[i][j] == 0){
-                    q.add(new int []{i,j,0});
-                    vis[i][j] = 1;
+        for(int i=0; i<m; i++){
+            for(int j=0; j<n; j++){
+                if(mat[i][j] == 0){
+                    q.add(new int [] {i,j,0});
+                    vis[i][j] = true;
                 }
                 else{
-                    vis[i][j] = 0;
-
+                    vis[i][j] = false;
                 }
             }
         }
-        int []delrow = {-1,0,1,0};
-        int []delcol = {0,1,0,-1};
-
+        int []dx = {-1,1,0,0};
+        int []dy = {0,0,-1,1};
         while(!q.isEmpty()){
-            int []cell = q.poll();
 
-        int row = cell[0];
-        int col = cell[1];
+            int k = q.size();
+            for(int i=0; i<k; i++){
+                int []pos = q.poll();
 
-        int steps = cell[2];
+                int x = pos[0];
+                int y = pos[1];
 
-        dis[row][col] = steps;
+                int steps = pos[2];
+                dis[x][y] = steps;
 
-            for(int i=0; i<4; i++){
-                int nrow = row + delrow[i];
-                int ncol = col + delcol[i];
+                for(int j=0; j<4; j++){
+                    int srcx = x + dx[j];
+                    int srcy = y + dy[j];
 
-                if(nrow >= 0 && nrow < n && ncol >=0 && ncol < m && vis[nrow][ncol] == 0){
-                    vis[nrow][ncol] = 1;
-                    q.add(new int[] {nrow,ncol, steps+1});
+
+                    if(srcx >=0 && srcy >=0 && srcx < m && srcy < n && !vis[srcx][srcy]){
+                        vis[srcx][srcy] = true;
+                        q.add(new int [] {srcx,srcy,steps+1});
+                    }
                 }
             }
         }
-        
         return dis;
     }
 }
