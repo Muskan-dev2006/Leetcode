@@ -3,38 +3,43 @@ class Solution {
         int m = maze.length;
         int n = maze[0].length;
 
-        Queue<int[]>q = new LinkedList<>();
-        q.offer(entrance);
+
+        Queue<int []>q = new LinkedList<>();
+
+        int []dx = {-1,1,0,0};
+        int []dy = {0,0,-1,1};
+
         maze[entrance[0]][entrance[1]] = '+';
 
+        q.add(new int [] {entrance[0], entrance[1]});
         int steps = 0;
-        int [][]directions = {{-1,0},{1,0},{0,-1},{0,1}};
 
         while(!q.isEmpty()){
-            int size = q.size();
-            for(int k=0; k<size;k++){
-                int []cell = q.poll();
+            int k = q.size();
 
-                int i = cell[0];
-                int j = cell[1];
+            for(int i=0; i<k; i++){
+                int []pos = q.poll();
+                int x = pos[0];
+                int y = pos[1];
 
-                if (steps > 0 && (i == 0 || j == 0 || i == m-1 || j == n-1)) {
-    return steps;
-}
+                if(steps > 0 && (x==0 || y==0 || x==m-1 || y==n-1)){
+                    return steps;
+                }
 
-                for(int []dir : directions){
-                    int r = i + dir[0];
-                    int c = j + dir[1];
+                for(int j=0; j<4; j++){
+                    int srcx = x + dx[j];
+                    int srcy = y + dy[j];
 
-                    if(r >=0 && c>= 0 && r <m && c<n && maze[r][c] == '.'){
-                        q.offer(new int[]{r,c});
-                        maze[r][c] = '+';
+
+                    if(srcx >=0 && srcy >=0 && srcx < m && srcy < n && maze[srcx][srcy]!='+'){
+                        
+                        q.add(new int [] {srcx, srcy});
+                        maze[srcx][srcy]='+';
                     }
                 }
-                
             }
-             steps++;
-           
+            
+            steps++;
         }
         return -1;
     }
