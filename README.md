@@ -74,6 +74,7 @@
 | [0066-plus-one](https://github.com/Muskan-dev2006/Leetcode/tree/master/0066-plus-one) |
 | [0073-set-matrix-zeroes](https://github.com/Muskan-dev2006/Leetcode/tree/master/0073-set-matrix-zeroes) |
 | [0074-search-a-2d-matrix](https://github.com/Muskan-dev2006/Leetcode/tree/master/0074-search-a-2d-matrix) |
+| [0078-subsets](https://github.com/Muskan-dev2006/Leetcode/tree/master/0078-subsets) |
 | [0079-word-search](https://github.com/Muskan-dev2006/Leetcode/tree/master/0079-word-search) |
 | [0084-largest-rectangle-in-histogram](https://github.com/Muskan-dev2006/Leetcode/tree/master/0084-largest-rectangle-in-histogram) |
 | [0085-maximal-rectangle](https://github.com/Muskan-dev2006/Leetcode/tree/master/0085-maximal-rectangle) |
@@ -593,6 +594,7 @@
 ## Bit Manipulation
 |  |
 | ------- |
+| [0078-subsets](https://github.com/Muskan-dev2006/Leetcode/tree/master/0078-subsets) |
 | [0187-repeated-dna-sequences](https://github.com/Muskan-dev2006/Leetcode/tree/master/0187-repeated-dna-sequences) |
 | [0201-bitwise-and-of-numbers-range](https://github.com/Muskan-dev2006/Leetcode/tree/master/0201-bitwise-and-of-numbers-range) |
 | [0222-count-complete-tree-nodes](https://github.com/Muskan-dev2006/Leetcode/tree/master/0222-count-complete-tree-nodes) |
@@ -889,6 +891,7 @@
 |  |
 | ------- |
 | [0022-generate-parentheses](https://github.com/Muskan-dev2006/Leetcode/tree/master/0022-generate-parentheses) |
+| [0078-subsets](https://github.com/Muskan-dev2006/Leetcode/tree/master/0078-subsets) |
 | [0079-word-search](https://github.com/Muskan-dev2006/Leetcode/tree/master/0079-word-search) |
 | [0113-path-sum-ii](https://github.com/Muskan-dev2006/Leetcode/tree/master/0113-path-sum-ii) |
 | [0301-remove-invalid-parentheses](https://github.com/Muskan-dev2006/Leetcode/tree/master/0301-remove-invalid-parentheses) |
